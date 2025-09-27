@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Lab2Volkov</string>
+    <string name="Logo_text">Калькулятор</string>
+    <string name="plain_text1">Введіть перше число</string>
+    <string name="plain_text2">Введіть друге число</string>
+    <string name="btn_text">Додати числа</string>
+</resources>
