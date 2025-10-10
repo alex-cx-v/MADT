@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Lab4Volkov</string>
+    <string name="Logo">Лабораторна робота №4</string>
+    <string name="button1">Виконано</string>
+    <string name="button2">Майже виконано</string>
+    <string name="button3">Не виконано</string>
+</resources>
