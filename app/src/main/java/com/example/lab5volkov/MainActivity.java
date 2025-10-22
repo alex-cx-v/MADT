@@ -5,6 +5,8 @@ import android.graphics.Color;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.widget.Button;
+import android.widget.ImageButton;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.Space;
 
@@ -16,65 +18,80 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        // Створюємо головний LinearLayout
+        // Головний контейнер
         LinearLayout layout = new LinearLayout(this);
         layout.setOrientation(LinearLayout.VERTICAL);
         layout.setGravity(Gravity.CENTER_HORIZONTAL);
-        layout.setBackgroundColor(Color.parseColor("#9BA8B1")); // app_background
+        layout.setBackgroundColor(Color.parseColor("#9BA8B1"));
         layout.setLayoutParams(new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.MATCH_PARENT
         ));
 
         // Відсотки висоти через weight
-        float topBottomSpace = 0.06f; // 6%
-        float buttonHeight = 0.2f;    // 20%
-        float spaceBetween = 0.02f;   // 2%
+        float topBottomSpace = 0.1f;
+        float buttonHeight = 0.18f;
+        float spaceBetween = 0.02f;
 
-        // Верхній відступ
-        Space topSpace = new Space(this);
-        LinearLayout.LayoutParams spaceParams = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, 0, topBottomSpace);
-        layout.addView(topSpace, spaceParams);
+        // ВЕРХНІЙ ВІДСТУП
+        layout.addView(createSpace(topBottomSpace));
 
-        // Створюємо кнопки
-        layout.addView(createButton("Відкрити SecondActivity", SecondActivity.class, buttonHeight, layout));
-        layout.addView(createSpace(spaceBetween, layout));
-        layout.addView(createButton("Відкрити ThirdActivity", ThirdActivity.class, buttonHeight, layout));
-        layout.addView(createSpace(spaceBetween, layout));
-        layout.addView(createButton("Відкрити FourthActivity", FourthActivity.class, buttonHeight, layout));
-        layout.addView(createSpace(spaceBetween, layout));
-        layout.addView(createButton("Відкрити FifthActivity", FifthActivity.class, buttonHeight, layout));
+        // ВЕРХНЄ ЗОБРАЖЕННЯ
+        ImageView imageView = new ImageView(this);
+        imageView.setImageResource(R.drawable.blackcatjpg);
+        LinearLayout.LayoutParams imgParams = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+                0, 0.25f); // займає ~25% висоти
+        imgParams.gravity = Gravity.CENTER_HORIZONTAL;
+        imageView.setLayoutParams(imgParams);
+        layout.addView(imageView);
 
-        // Нижній відступ
-        Space bottomSpace = new Space(this);
-        layout.addView(bottomSpace, new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, 0, topBottomSpace));
+        layout.addView(createSpace(spaceBetween));
 
-        // Встановлюємо layout як контент
+        // КНОПКА-ЗОБРАЖЕННЯ
+        ImageButton imageButton = new ImageButton(this);
+        imageButton.setImageResource(R.drawable.blackcatpng);
+        imageButton.setBackgroundColor(Color.TRANSPARENT);
+        LinearLayout.LayoutParams imgBtnParams = new LinearLayout.LayoutParams(
+                (int) (getResources().getDisplayMetrics().widthPixels * 0.5),
+                0, buttonHeight);
+        imgBtnParams.gravity = Gravity.CENTER_HORIZONTAL;
+        imageButton.setLayoutParams(imgBtnParams);
+        imageButton.setOnClickListener(v ->
+                startActivity(new Intent(MainActivity.this, SecondActivity.class)));
+        layout.addView(imageButton);
+
+        layout.addView(createSpace(spaceBetween));
+
+        // Звичайні кнопки
+        layout.addView(createButton("Відкрити ThirdActivity", ThirdActivity.class, buttonHeight));
+        layout.addView(createSpace(spaceBetween));
+        layout.addView(createButton("Відкрити FourthActivity", FourthActivity.class, buttonHeight));
+        layout.addView(createSpace(spaceBetween));
+        layout.addView(createButton("Відкрити FifthActivity", FifthActivity.class, buttonHeight));
+
+        // НИЖНІЙ ВІДСТУП
+        layout.addView(createSpace(topBottomSpace));
+
         setContentView(layout);
     }
 
-    // Метод для створення кнопки
-    private Button createButton(String text, Class<?> activityClass, float weight, LinearLayout parent) {
+    private Button createButton(String text, Class<?> activityClass, float weight) {
         Button button = new Button(this);
         button.setText(text);
         button.setTextColor(Color.WHITE);
-        button.setBackgroundColor(Color.parseColor("#F24A4D4A")); // button_color
-
-        // Розміри кнопки через weight
+        button.setBackgroundColor(Color.parseColor("#F24A4D4A"));
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, 0, weight);
-        params.width = (int) (getResources().getDisplayMetrics().widthPixels * 0.75); // 75% ширини
+                (int) (getResources().getDisplayMetrics().widthPixels * 0.75),
+                0, weight);
         params.gravity = Gravity.CENTER_HORIZONTAL;
         button.setLayoutParams(params);
-
-        button.setOnClickListener(v -> startActivity(new Intent(MainActivity.this, activityClass)));
-
+        button.setOnClickListener(v ->
+                startActivity(new Intent(MainActivity.this, activityClass)));
         return button;
     }
 
-    private Space createSpace(float weight, LinearLayout parent) {
+    private Space createSpace(float weight) {
         Space space = new Space(this);
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, 0, weight);
