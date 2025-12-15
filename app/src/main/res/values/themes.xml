@@ -1,0 +1,17 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Base.Theme.L9" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/sand</item>
+        <item name="colorOnPrimary">@color/dark</item>
+
+        <item name="colorSecondary">@color/white</item>
+        <item name="colorOnSecondary">@color/dark</item>
+
+        <item name="android:windowBackground">@color/grey</item>
+
+        <item name="android:statusBarColor">@color/dark</item>
+
+        <item name="fontFamily">@font/fixel_display_medium</item>
+    </style>
+
+    <style name="Theme.L9" parent="Base.Theme.L9" />
+</resources>

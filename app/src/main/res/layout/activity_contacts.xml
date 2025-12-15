@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/contacts_main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ContactsActivity">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/grey"
+        tools:context=".ContactsActivity"
+        tools:layout_editor_absoluteX="0dp"
+        tools:layout_editor_absoluteY="0dp">
+
+        <RelativeLayout
+            android:id="@+id/fine_bg"
+            android:layout_width="match_parent"
+            android:layout_height="300dp"
+            android:background="@color/dark"
+            android:padding="5dp">
+            <TextView
+                android:id="@+id/lab_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentTop="true"
+                android:layout_centerHorizontal="true"
+                android:layout_marginTop="40dp"
+                android:fontFamily="@font/fixel_display_bold"
+                android:gravity="center"
+                android:text="Лабораторна робота №12"
+                android:textColor="@color/dark"
+                android:textSize="30sp"
+                android:background="@color/sand"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="2dp"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/lab_title"
+                android:layout_alignParentBottom="true"
+                android:layout_centerHorizontal="true"
+                android:layout_marginTop="40dp"
+                android:layout_marginBottom="40dp"
+                android:fontFamily="@font/fixel_display_medium"
+                android:gravity="center"
+                android:text='"Обробка масивів даних."'
+                android:textColor="@color/dark"
+                android:textSize="20sp"
+                android:background="@color/beige"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="2dp"/>
+        </RelativeLayout>
+
+        <ListView
+            android:id="@+id/data_list_view"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_below="@id/fine_bg"
+            android:layout_above="@id/bottom_navigation"
+            android:layout_marginHorizontal="20dp" />
+
+        <LinearLayout
+            android:id="@+id/bottom_navigation"  android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_alignParentBottom="true"
+            android:background="@color/dark"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:paddingHorizontal="10dp">
+
+            <Button
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="4dp"
+                android:layout_weight="1"
+                android:fontFamily="@font/fixel_display_medium"
+                android:gravity="center"
+                android:text="Головна"
+                android:textSize="15sp"
+                android:onClick="goHome" />
+
+            <Button
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="4dp"
+                android:layout_weight="1"
+                android:fontFamily="@font/fixel_display_medium"
+                android:gravity="center"
+                android:text="Контакти"
+                android:textSize="15sp" />
+
+            <Button
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="4dp"
+                android:layout_weight="1"
+                android:fontFamily="@font/fixel_display_medium"
+                android:gravity="center"
+                android:text="Вихід"
+                android:textSize="15sp" />
+        </LinearLayout>
+
+    </RelativeLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
