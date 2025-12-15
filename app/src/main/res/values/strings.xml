@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">Lab14Volkov</string>
+    <string name="hello_text">Добрий день, студенти!</string>
+    <string name="btn_text">Показати список</string>
+    <string-array name="students_group">
+        <item>301-ТК</item>
+        <item>302-ТК</item>
+        <item>401-ТН</item>
+        <item>301-пТК</item>
+    </string-array>
+</resources>
